@@ -90,3 +90,43 @@ export const removeTask: RequestHandler = async (req, res, next) => {
     next(error);
   }
 };
+
+type UpdateTaskBody = {
+  _id?: string;
+  title: string;
+  description?: string;
+  isChecked?: boolean;
+};
+
+export const updateTask: RequestHandler = async (req, res, next) => {
+  const errors = validationResult(req);
+  const { _id, title, description, isChecked } = req.body as UpdateTaskBody;
+  const urlId = req.params.id;
+  const bodyId = _id;
+
+  try {
+    validationErrorParser(errors);
+
+    if (urlId !== bodyId) {
+      return res.status(400);
+    }
+
+    const updated = await TaskModel.findByIdAndUpdate(
+      urlId,
+      {
+        title,
+        description,
+        isChecked,
+      },
+      { new: true, runValidators: true },
+    );
+
+    if (updated === null) {
+      throw createHttpError(404, "Task not found.");
+    }
+
+    return res.status(200).json(updated);
+  } catch (error) {
+    next(error);
+  }
+};
