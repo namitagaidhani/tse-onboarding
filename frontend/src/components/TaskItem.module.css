@@ -7,6 +7,10 @@
   column-gap: 0.25rem;
 }
 
+.item:hover {
+  background-color: var(--color-surface);
+}
+
 .textContainer {
   height: 100%;
   border-bottom: 1px solid var(--color-text-secondary);
@@ -25,8 +29,14 @@
   text-overflow: ellipsis;
 }
 
-.title {
+.title a {
   font: var(--font-label);
+  text-decoration: none;
+}
+
+.title a:hover {
+  text-decoration: underline;
+  color: var(--color-text-primary);
 }
 
 .description {
