@@ -5,6 +5,7 @@
   justify-content: flex-start;
   align-items: center;
   column-gap: 0.25rem;
+  border-bottom: 1px solid var(--color-text-secondary);
 }
 
 .item:hover {
@@ -13,13 +14,14 @@
 
 .textContainer {
   height: 100%;
-  border-bottom: 1px solid var(--color-text-secondary);
+  /* border-bottom: 1px solid var(--color-text-secondary); */
   flex-grow: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: stretch;
   overflow: hidden;
+  max-width: 660px;
 }
 
 .textContainer span {
@@ -31,6 +33,7 @@
 
 .title a {
   font: var(--font-label);
+  color: inherit;
   text-decoration: none;
 }
 

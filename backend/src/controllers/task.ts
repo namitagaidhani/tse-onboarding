@@ -69,7 +69,7 @@ export const createTask: RequestHandler = async (req, res, next) => {
       title,
       description,
       isChecked,
-      assignee,
+      assignee: assignee || undefined,
       dateCreated: Date.now(),
     });
 
@@ -122,7 +122,7 @@ export const updateTask: RequestHandler = async (req, res, next) => {
         title,
         description,
         isChecked,
-        assignee,
+        assignee: assignee || undefined,
       },
       { new: true, runValidators: true },
     );

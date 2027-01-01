@@ -18,6 +18,11 @@
   padding: 8px 12px;
   height: 35px;
   white-space: nowrap;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: var(--color-action-secondary);
 }
 
 .label {
@@ -28,9 +33,6 @@
   display: block;
   font: var(--font-body);
   margin-top: 24px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .innerContainer {
