@@ -1,6 +1,7 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { updateTask } from "src/api/tasks";
-import { CheckButton } from "src/components";
+import { CheckButton, UserTag } from "src/components";
 import styles from "src/components/TaskItem.module.css";
 
 import type { Task } from "src/api/tasks";
@@ -22,7 +23,11 @@ export function TaskItem({ task: initialTask }: TaskItemProps) {
   const handleToggleCheck = () => {
     setLoading(true);
 
-    const updated = { ...task, isChecked: !task.isChecked };
+    const updated = {
+      ...task,
+      isChecked: !task.isChecked,
+      assignee: task.assignee?._id,
+    };
     updateTask(updated)
       .then((result) => {
         if (result.success) {
@@ -39,8 +44,17 @@ export function TaskItem({ task: initialTask }: TaskItemProps) {
     <div className={styles.item}>
       <CheckButton checked={task.isChecked} onPress={handleToggleCheck} disabled={isLoading} />
       <div className={classContainer}>
-        <span className={styles.title}>{task.title}</span>
-        {task.description && <span className={styles.despcription}>{task.description}</span>}
+        <span className={styles.title}>
+          <Link to={`/task/${task._id}`}>{task.title}</Link>
+        </span>
+        {task.description && <span className={styles.description}>{task.description}</span>}
+      </div>
+      <div>
+        <UserTag
+          className={styles.assignee}
+          name={task.assignee?.name}
+          profilePictureURL={task.assignee?.profilePictureURL}
+        />
       </div>
     </div>
   );

@@ -21,3 +21,10 @@
 .errorModalText {
   color: var(--color-tse-navy-blue);
 }
+
+.assignee {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  width: 12rem;
+}

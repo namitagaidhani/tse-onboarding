@@ -1,0 +1,17 @@
+.icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.name {
+  font: var(--font-body);
+}
+
+.assigneeContainer {
+  display: flex;
+  column-gap: 8px;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
